@@ -1,0 +1,298 @@
+/*
+Theme Name: FolhaOpiniao Lite
+Theme URI: https://example.com/folha-opiniao-lite
+Author: Edson
+Description: Um tema WordPress de alta performance, focado em acessibilidade e SEO, replicando a identidade visual do Opinioes Folha1.
+Version: 1.0.0
+Text Domain: folha-opiniao-lite
+*/
+
+/* ==========================================================================
+   1. CSS Variables & Reset
+   ========================================================================== */
+:root {
+    /* Colors */
+    --color-primary: #1e73be;
+    --color-text-main: #1c1c1b;
+    --color-text-meta: #777777;
+    --color-text-light: #ffffff;
+    --color-bg-body: #ffffff;
+    --color-bg-footer-dark: #222222;
+    --color-bg-footer-black: #000000;
+    --color-border-light: #dddddd;
+
+    /* Typography */
+    --font-heading: 'Roboto', sans-serif;
+    --font-body: 'Lato', sans-serif;
+
+    /* Layout */
+    --container-width: 1200px;
+    --header-height: auto;
+    --sidebar-width: 300px;
+    --gap: 30px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--color-text-main);
+    background-color: var(--color-bg-body);
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    margin-bottom: 0.5em;
+    color: var(--color-text-main);
+}
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: #124d85;
+    /* Darker shade of primary */
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ==========================================================================
+   2. Layout Utilities
+   ========================================================================== */
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.screen-reader-text {
+    border: 0;
+    clip: rect(1px, 1px, 1px, 1px);
+    clip-path: inset(50%);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    width: 1px;
+    word-wrap: normal !important;
+}
+
+/* ==========================================================================
+   3. Main Grid Layout (Desktop)
+   ========================================================================== */
+@media (min-width: 992px) {
+    .site-content {
+        display: grid;
+        grid-template-columns: 1fr var(--sidebar-width);
+        gap: var(--gap);
+        margin-top: 40px;
+        margin-bottom: 60px;
+    }
+
+    .site-main {
+        /* Main content area */
+        flex: 1;
+        /* Ensure it takes available space if needed */
+    }
+
+    .site-sidebar {
+        /* Sidebar styling */
+        position: sticky;
+        top: 20px;
+        height: fit-content;
+    }
+}
+
+/* ==========================================================================
+   4. Header Styles
+   ========================================================================== */
+.top-bar {
+    background-color: #666666;
+    /* Updated to dark gray as requested */
+    color: #dadada;
+    font-size: 0.8rem;
+    height: 18px;
+    padding: 0;
+    /* Removed padding to strictly enforce 18px height */
+    font-family: var(--font-body);
+    display: flex;
+    align-items: center;
+}
+
+.top-bar-inner {
+    display: flex;
+    justify-content: space-between;
+    /* Distribute the 4 columns: Date -- Link -- Link -- Socials */
+    align-items: center;
+    gap: 20px;
+}
+
+.top-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+
+
+/* Ensure columns don't shrink too much */
+.top-col {
+    white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+    .top-bar-inner {
+        justify-content: space-between;
+    }
+}
+
+.top-col {
+    display: flex;
+    align-items: center;
+}
+
+.link-col a {
+    color: #dadada !important;
+    text-decoration: none;
+    text-transform: none;
+    /* Usually these are uppercase or standard? Keeping standard based on text */
+    font-size: 0.8rem;
+}
+
+.link-col a:hover,
+.link-col a:visited,
+.link-col a:active,
+.link-col a:focus {
+    color: #dadada !important;
+    text-decoration: underline;
+    opacity: 0.8;
+}
+
+.top-socials {
+    gap: 8px;
+}
+
+.social-icon-sm {
+    width: 18px;
+    height: 18px;
+    background-color: #ffffff;
+    /* White circle */
+    border-radius: 50%;
+    display: inline-block;
+    position: relative;
+    transition: opacity 0.2s;
+}
+
+/* Simple CSS placeholders for icons inside the circles if we don't have font awesome yet */
+.social-icon-sm::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 12px;
+    height: 12px;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.social-icon-sm.facebook::after {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%231c1c1b"><path d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.15 5.96C15.21 5.96 16.12 6.04 16.12 6.04V8.51H15.01C13.77 8.51 13.38 9.28 13.38 10.07V12.06H16.16L15.72 14.96H13.38V21.96C18.16 21.21 21.82 17.06 21.82 12.06C21.82 6.53 17.32 2.04 12 2.04Z"/></svg>');
+}
+
+/* Using simple inline SVGs (url encoded) for the icons to be correct color (#1c1c1b) on white circle */
+
+.social-icon-sm:hover {
+    opacity: 0.8;
+}
+
+.header-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 15px;
+}
+
+@media (min-width: 768px) {
+    .header-grid {
+        flex-wrap: nowrap;
+    }
+
+    .site-branding {
+        flex: 1;
+        text-align: left;
+    }
+
+    .editorial-title {
+        flex: 2;
+        text-align: center;
+    }
+
+    .header-profile {
+        flex: 1;
+        text-align: right;
+    }
+}
+
+.editorial-title h2 {
+    font-size: 2.5rem;
+    color: var(--color-primary);
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.header-separator {
+    height: 5px;
+    background-color: var(--color-primary);
+    width: 100%;
+}
+
+.profile-avatar {
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    display: inline-block;
+    border: 2px solid var(--color-border-light);
+}
+
+/* ==========================================================================
+   5. Footer Styles
+   ========================================================================== */
+.site-footer {
+    background-color: var(--color-bg-footer-dark);
+    color: var(--color-text-light);
+    padding: 40px 0 20px;
+    margin-top: auto;
+}
+
+.site-info-bar {
+    background-color: var(--color-bg-footer-black);
+    padding: 20px 0;
+    text-align: center;
+    font-size: 0.9rem;
+}
